@@ -1,0 +1,13 @@
+# Expovolve Digital Agency
+
+> Principal-led full-stack software engineering, omnichannel paid acquisition, and Answer Engine Optimization (AEO/GEO) partner for US and UK brands.
+
+## Core Services
+- [Custom Web & Software Engineering](https://expovolve.com/services/web-software-engineering): High-velocity Astro/Next.js sites, .NET Core & Angular web apps, server-side conversion tracking (Meta CAPI, Google Enhanced Conversions), and 99+ Core Web Vitals optimization.
+- [Omnichannel Paid Acquisition](https://expovolve.com/services/performance-marketing): Full-funnel customer acquisition across Meta Ads, Google Ads, LinkedIn Ads, TikTok Ads, Snapchat Ads, and SEM.
+- [SEO, SEM & Answer Engine Optimization (AEO/GEO)](https://expovolve.com/services/seo-aeo-geo): Technical SEO, JSON-LD entity graphs, and AI citation engineering for Google AI Overviews, ChatGPT, and Perplexity.
+
+## Founding Leadership
+- **Muhammad Ali** — Co-Founder & Head of Engineering (.NET, C#, Angular, Astro, Azure, Web Performance)
+- **Ubaid** — Co-Founder & Head of Growth & Search (Paid Social, Google Ads, SEM, Technical SEO, AEO)
+- **AbdulRahman** — Co-Founder & Head of Client Strategy & Sales (US/UK Discovery, Paid Strategy, Account Management)

@@ -1,0 +1,200 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BookingModal from '../components/BookingModal.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  schema = []
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site || 'https://expovolve.com').toString();
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Expovolve Digital Agency",
+  "url": "https://expovolve.com",
+  "description": "Principal-led full-stack software engineering, omnichannel paid acquisition, and Answer Engine Optimization (AEO/GEO) for US and UK brands.",
+  "areaServed": ["US", "GB"],
+  "founders": [
+    {
+      "@type": "Person",
+      "name": "Muhammad Ali",
+      "jobTitle": "Co-Founder & Head of Engineering"
+    },
+    {
+      "@type": "Person",
+      "name": "Ubaid",
+      "jobTitle": "Co-Founder & Head of Growth & Search"
+    },
+    {
+      "@type": "Person",
+      "name": "AbdulRahman",
+      "jobTitle": "Co-Founder & Head of Client Strategy & Sales"
+    }
+  ]
+};
+
+const schemas = Array.isArray(schema) ? [orgSchema, ...schema] : [orgSchema, schema];
+---
+<!doctype html>
+<html lang="en" class="bg-obsidian text-ink antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {schemas.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(32px) scale(0.985);
+        transition:
+          opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+      [data-reveal="visible"] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      [data-reveal-delay="1"] { transition-delay: 140ms; }
+      [data-reveal-delay="2"] { transition-delay: 280ms; }
+      [data-reveal-delay="3"] { transition-delay: 420ms; }
+
+      .kinetic-grid {
+        background-image:
+          linear-gradient(to right, rgba(10, 12, 16, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(10, 12, 16, 0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      .spotlight-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .spotlight-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(5, 150, 105, 0.08),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+      .spotlight-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes marquee-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll 28s linear infinite;
+      }
+      .animate-marquee:hover {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .animate-marquee {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-obsidian text-ink font-sans selection:bg-emeraldAccent/30 selection:text-ink min-h-screen flex flex-col">
+    <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cobaltAccent via-emeraldAccent to-coralAccent z-50 transition-[width] duration-150 ease-out"></div>
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <BookingModal />
+    <script>
+      const progressEl = document.getElementById('scroll-progress');
+      const updateProgress = () => {
+        if (!progressEl) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+        progressEl.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                requestAnimationFrame(() => {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                });
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -60px 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      }
+
+      document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    </script>
+  </body>
+</html>

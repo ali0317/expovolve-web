@@ -1,0 +1,119 @@
+---
+---
+<div
+  id="booking-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-modal-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+>
+  <div class="bg-surface border border-black/15 max-w-lg w-full p-6 md:p-8 relative shadow-2xl">
+    <button
+      type="button"
+      id="close-booking"
+      aria-label="Close modal"
+      class="absolute top-5 right-5 font-mono text-xs text-slateMuted hover:text-ink cursor-pointer"
+    >
+      [ESC / CLOSE]
+    </button>
+
+    <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-2">
+      Direct Principal Discovery
+    </div>
+    <h2 id="booking-modal-title" class="font-display text-2xl font-bold text-ink mb-2">
+      Schedule Your 20-Min Strategy & AEO Audit
+    </h2>
+    <p class="text-sm text-slateMuted mb-6">
+      Speak directly with Muhammad Ali (Engineering), Ubaid (Search/AEO), and AbdulRahman (Strategy). No junior account reps.
+    </p>
+
+    <form id="booking-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject" value="New Expovolve Strategy Call Request" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-xs text-slateMuted mb-1">YOUR NAME</label>
+          <input type="text" name="name" required placeholder="Alex Mercer" class="w-full bg-obsidian border border-black/15 px-3 py-2 text-sm text-ink focus:border-emeraldAccent focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slateMuted mb-1">WORK EMAIL</label>
+          <input type="email" name="email" required placeholder="alex@company.com" class="w-full bg-obsidian border border-black/15 px-3 py-2 text-sm text-ink focus:border-emeraldAccent focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-xs text-slateMuted mb-1">WEBSITE URL</label>
+          <input type="url" name="website" required placeholder="https://company.com" class="w-full bg-obsidian border border-black/15 px-3 py-2 text-sm text-ink focus:border-emeraldAccent focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slateMuted mb-1">TIMEZONE WINDOW</label>
+          <select name="timezone" class="w-full bg-obsidian border border-black/15 px-3 py-2 text-sm text-ink focus:border-emeraldAccent focus:outline-none">
+            <option value="US_EST">US Eastern (08:00 – 13:00 EST)</option>
+            <option value="UK_GMT">UK London (09:00 – 17:00 GMT)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-mono text-xs text-slateMuted mb-1">PRIMARY BOTTLENECK</label>
+        <select name="bottleneck" class="w-full bg-obsidian border border-black/15 px-3 py-2 text-sm text-ink focus:border-emeraldAccent focus:outline-none">
+          <option value="full_stack_funnel">Full Funnel: Slow Site + Paid Ads + AEO</option>
+          <option value="web_engineering">Custom Web / Software Build (99+ CWV)</option>
+          <option value="paid_acquisition">Omnichannel Paid Ads Scaling (Meta / Google / LinkedIn)</option>
+          <option value="seo_aeo">SEO & AI Search Visibility (ChatGPT / Perplexity)</option>
+        </select>
+      </div>
+
+      <button type="submit" class="w-full py-3 bg-emeraldAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-emerald-400 transition-colors cursor-pointer">
+        Request Principal Audit & Calendar Link →
+      </button>
+      <p id="booking-status" class="font-mono text-xs text-emeraldAccent hidden"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('booking-modal');
+  const closeBtn = document.getElementById('close-booking');
+  const openBtns = document.querySelectorAll('[data-open-booking]');
+  const form = document.getElementById('booking-form') as HTMLFormElement | null;
+  const status = document.getElementById('booking-status');
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modal?.classList.remove('hidden');
+      modal?.classList.add('flex');
+    });
+  });
+
+  const closeModal = () => {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+  };
+
+  closeBtn?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    status.classList.remove('hidden');
+    status.textContent = 'Transmitting audit brief...';
+    const formData = new FormData(form);
+    if (formData.get('access_key') === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      status.textContent = 'Demo mode: Replace YOUR_WEB3FORMS_ACCESS_KEY in BookingModal.astro to route live leads.';
+      return;
+    }
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
+    if (res.ok) {
+      status.textContent = 'Audit brief received. Muhammad Ali, Ubaid & AbdulRahman will confirm within 2 business hours.';
+      form.reset();
+    } else {
+      status.textContent = 'Submission error. Please email hello@expovolve.com directly.';
+    }
+  });
+</script>

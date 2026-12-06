@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const studies = [
+  {
+    tag: 'ENGINEERING + CRO',
+    accent: 'text-cobaltAccent',
+    client: 'UK Multi-Brand Apparel Storefront',
+    bottleneck: 'Slow legacy theme (4.8s LCP) causing 42% mobile bounce rate on Meta Ads.',
+    system: 'Rebuilt storefront on static-first edge architecture with server-side Meta CAPI attribution.',
+    result: '99 Lighthouse Score · -34% CPA · +2.4x Conversion Rate'
+  },
+  {
+    tag: 'PAID MEDIA + FUNNEL',
+    accent: 'text-emeraldAccent',
+    client: 'US B2B SaaS Operations Platform',
+    bottleneck: 'High-CPC Google & LinkedIn clicks landing on generic unsegmented pages.',
+    system: 'Restructured exact-match SEM + LinkedIn decision-maker campaigns paired with bespoke intent pages.',
+    result: '4.2x Blended Pipeline ROAS · +68% SQL Velocity'
+  },
+  {
+    tag: 'SEO + AEO / GEO',
+    accent: 'text-coralAccent',
+    client: 'US Fintech & Advisory Brand',
+    bottleneck: 'Zero brand citations in ChatGPT or Perplexity despite top-10 Google rankings.',
+    system: 'Deployed nested JSON-LD entity schema, /llms.txt endpoints, and structured answer-first comparison hubs.',
+    result: 'Top-3 AI Answer Citation Share across 40+ Commercial Prompts'
+  }
+];
+---
+<BaseLayout
+  title="Case Studies & Benchmarks | Expovolve Digital Agency"
+  description="Architectural proof and verified performance benchmarks across full-stack web engineering, omnichannel paid media, and AEO/GEO."
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-4">VERIFIED LEDGER</div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink mb-4">Case Studies & Benchmarks.</h1>
+      <p class="text-slateMuted max-w-2xl">
+        Every engagement is documented by bottleneck, technical system deployed, and measurable commercial outcome.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      {studies.map((item, idx) => (
+        <article class="border border-black/10 bg-surface p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 hover:border-black/25 transition-colors spotlight-card" data-reveal data-reveal-delay={String(Math.min(idx + 1, 3))}>
+          <div class="lg:col-span-4">
+            <div class:list={['font-mono text-xs font-semibold mb-2', item.accent]}>{item.tag}</div>
+            <h2 class="font-display text-xl font-bold text-ink">{item.client}</h2>
+          </div>
+          <div class="lg:col-span-8 space-y-3 text-sm">
+            <div><span class="font-mono text-xs text-slateMuted">BOTTLENECK:</span> <span class="text-ink">{item.bottleneck}</span></div>
+            <div><span class="font-mono text-xs text-slateMuted">SYSTEM BUILT:</span> <span class="text-slateMuted">{item.system}</span></div>
+            <div class:list={['pt-2 border-t border-black/10 font-mono text-xs font-semibold', item.accent]}>{item.result}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

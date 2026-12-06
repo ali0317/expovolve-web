@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const aeoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "SEO, SEM & Answer Engine Optimization (AEO / GEO)",
+    "provider": { "@type": "Organization", "name": "Expovolve Digital Agency" },
+    "areaServed": ["US", "GB"],
+    "description": "Technical SEO, JSON-LD entity graphs, /llms.txt endpoints, and AI search citation engineering for Google, ChatGPT, and Perplexity."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AEO and GEO structure your website's semantic HTML, JSON-LD entity graphs, and machine-readable /llms.txt endpoints so AI platforms like ChatGPT, Perplexity, Claude, and Google AI Overviews cite your brand directly when buyers ask for recommendations."
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="SEO, SEM & Answer Engine Optimization (AEO / GEO) | Expovolve"
+  description="Dominate Google Search and AI Answer Engines (ChatGPT, Perplexity & Gemini) with technical SEO, JSON-LD entity graphs, and /llms.txt architecture."
+  schema={aeoSchema}
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-coralAccent uppercase tracking-wider mb-4">
+        PILLAR 03 · LED BY UBAID & ABDULRAHMAN
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">
+        Dominate Google Search and AI Answer Engines (ChatGPT, Perplexity & Gemini).
+      </h1>
+      <p class="text-lg text-slateMuted leading-relaxed max-w-3xl mb-8">
+        Traditional blue-link SEO is only half the battle. We combine technical search architecture with Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) so AI models recommend your brand when US and UK buyers ask for solutions.
+      </p>
+      <button type="button" data-open-booking class="px-6 py-3.5 bg-coralAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-orange-700 transition-colors cursor-pointer">
+        Audit Your AI Search Visibility ↗
+      </button>
+    </div>
+  </section>
+
+  <section class="border-b border-black/10 py-16 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-coralAccent mb-2">01 / TECHNICAL SEO</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Crawl & Core Web Vitals Architecture</h2>
+        <p class="text-sm text-slateMuted">Semantic HTML5 restructuring, internal link graph engineering, and edge-cached static delivery.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-coralAccent mb-2">02 / ENTITY ENGINEERING</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">JSON-LD Graphs & /llms.txt</h2>
+        <p class="text-sm text-slateMuted">Deep Organization, Service, Product, and FAQPage schema paired with machine-readable /llms.txt endpoints.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-coralAccent mb-2">03 / PROMPT MAPPING</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Commercial AI Citation Content</h2>
+        <p class="text-sm text-slateMuted">Reverse-engineering the exact prompts buyers ask AI engines and publishing structured comparison and solution pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase mb-3">ANSWER-FIRST AEO / GEO FAQ</div>
+      <div class="border border-black/10 p-6 bg-surface">
+        <h3 class="font-display text-lg font-bold text-ink mb-2">
+          What is Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO)?
+        </h3>
+        <p class="text-sm text-slateMuted leading-relaxed">
+          AEO and GEO structure your website's semantic HTML, JSON-LD entity graphs, and machine-readable /llms.txt endpoints so AI platforms like ChatGPT, Perplexity, Claude, and Google AI Overviews cite your brand directly when buyers ask for recommendations.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

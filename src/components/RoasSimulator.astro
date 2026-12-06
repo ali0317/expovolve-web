@@ -1,0 +1,159 @@
+---
+---
+<div class="border border-black/10 bg-surface p-8 md:p-10 spotlight-card shadow-sm" data-reveal>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- Controls -->
+    <div class="lg:col-span-6 space-y-6">
+      <div>
+        <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-2">
+          INTERACTIVE UNIT ECONOMICS SIMULATOR
+        </div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
+          See What Sub-Second Code + CAPI Adds to Your Ad Spend
+        </h3>
+        <p class="text-sm text-slateMuted">
+          Adjust your monthly paid budget and baseline conversion rate to model the compounding impact of 99+ Core Web Vitals landing pages and server-side attribution.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-2">
+            <label for="sim-spend" class="text-slateMuted">MONTHLY AD SPEND</label>
+            <span id="sim-spend-val" class="text-ink font-semibold tabular-nums">$25,000</span>
+          </div>
+          <input
+            id="sim-spend"
+            type="range"
+            min="5000"
+            max="150000"
+            step="5000"
+            value="25000"
+            class="w-full accent-emerald-500 cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-2">
+            <label for="sim-aov" class="text-slateMuted">AVERAGE ORDER / DEAL VALUE</label>
+            <span id="sim-aov-val" class="text-ink font-semibold tabular-nums">$450</span>
+          </div>
+          <input
+            id="sim-aov"
+            type="range"
+            min="100"
+            max="5000"
+            step="50"
+            value="450"
+            class="w-full accent-emerald-500 cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-2">
+            <label for="sim-cvr" class="text-slateMuted">CURRENT SITE CONVERSION RATE</label>
+            <span id="sim-cvr-val" class="text-ink font-semibold tabular-nums">1.8%</span>
+          </div>
+          <input
+            id="sim-cvr"
+            type="range"
+            min="0.8"
+            max="4.5"
+            step="0.1"
+            value="1.8"
+            class="w-full accent-emerald-500 cursor-pointer"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Output -->
+    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="border border-black/10 bg-obsidian p-6">
+        <div class="font-mono text-[11px] text-slateMuted uppercase mb-2">LEGACY SLOW SITE</div>
+        <div class="font-mono text-2xl font-bold text-slateMuted tabular-nums mb-1" id="sim-legacy-rev">$54,000</div>
+        <div class="font-mono text-xs text-slateMuted">Est. Monthly Revenue</div>
+        <div class="mt-4 pt-4 border-t border-black/10 font-mono text-xs text-slateMuted flex justify-between">
+          <span>BLENDED ROAS</span>
+          <span id="sim-legacy-roas" class="tabular-nums">2.16x</span>
+        </div>
+      </div>
+
+      <div class="border border-emeraldAccent/50 bg-emeraldAccent/[0.04] p-6">
+        <div class="font-mono text-[11px] text-emeraldAccent uppercase mb-2 flex items-center gap-1.5 font-semibold">
+          <span class="w-1.5 h-1.5 bg-emeraldAccent"></span>
+          <span>EXPOVOLVE SYSTEM</span>
+        </div>
+        <div class="font-mono text-2xl font-bold text-ink tabular-nums mb-1" id="sim-expo-rev">$84,240</div>
+        <div class="font-mono text-xs text-emeraldAccent">99+ CWV + CAPI Lift (+56%)</div>
+        <div class="mt-4 pt-4 border-t border-emeraldAccent/20 font-mono text-xs text-ink flex justify-between">
+          <span>BLENDED ROAS</span>
+          <span id="sim-expo-roas" class="text-emeraldAccent font-bold tabular-nums">3.37x</span>
+        </div>
+      </div>
+
+      <div class="sm:col-span-2 border border-black/10 bg-obsidian p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] text-slateMuted uppercase">NET INCREMENTAL MONTHLY PIPELINE</div>
+          <div class="font-mono text-xl font-bold text-emeraldAccent tabular-nums" id="sim-delta">+$30,240 / mo</div>
+        </div>
+        <button
+          type="button"
+          data-open-booking
+          class="px-5 py-2.5 bg-ink text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-emeraldAccent transition-colors cursor-pointer"
+        >
+          Audit My Funnel ↗
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const spendInput = document.getElementById('sim-spend') as HTMLInputElement | null;
+  const aovInput = document.getElementById('sim-aov') as HTMLInputElement | null;
+  const cvrInput = document.getElementById('sim-cvr') as HTMLInputElement | null;
+
+  const spendVal = document.getElementById('sim-spend-val');
+  const aovVal = document.getElementById('sim-aov-val');
+  const cvrVal = document.getElementById('sim-cvr-val');
+
+  const legacyRevEl = document.getElementById('sim-legacy-rev');
+  const legacyRoasEl = document.getElementById('sim-legacy-roas');
+  const expoRevEl = document.getElementById('sim-expo-rev');
+  const expoRoasEl = document.getElementById('sim-expo-roas');
+  const deltaEl = document.getElementById('sim-delta');
+
+  const fmt = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+  const recalc = () => {
+    const spend = Number(spendInput?.value ?? 25000);
+    const aov = Number(aovInput?.value ?? 450);
+    const cvr = Number(cvrInput?.value ?? 1.8);
+
+    if (spendVal) spendVal.textContent = fmt(spend);
+    if (aovVal) aovVal.textContent = fmt(aov);
+    if (cvrVal) cvrVal.textContent = `${cvr.toFixed(1)}%`;
+
+    // Model clicks at blended $1.85 CPC -> legacy revenue vs 99+ CWV (+38% CVR) + CAPI (+13% signal recovery)
+    const estClicks = spend / 1.85;
+    const legacyOrders = estClicks * (cvr / 100);
+    const legacyRev = legacyOrders * (aov * 0.45);
+    const legacyRoas = legacyRev / spend;
+
+    const expoRev = legacyRev * 1.56;
+    const expoRoas = expoRev / spend;
+    const delta = expoRev - legacyRev;
+
+    if (legacyRevEl) legacyRevEl.textContent = fmt(legacyRev);
+    if (legacyRoasEl) legacyRoasEl.textContent = `${legacyRoas.toFixed(2)}x`;
+    if (expoRevEl) expoRevEl.textContent = fmt(expoRev);
+    if (expoRoasEl) expoRoasEl.textContent = `${expoRoas.toFixed(2)}x`;
+    if (deltaEl) deltaEl.textContent = `+${fmt(delta)} / mo`;
+  };
+
+  spendInput?.addEventListener('input', recalc);
+  aovInput?.addEventListener('input', recalc);
+  cvrInput?.addEventListener('input', recalc);
+  recalc();
+</script>

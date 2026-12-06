@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const serviceSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Custom Web & Software Engineering",
+    "provider": { "@type": "Organization", "name": "Expovolve Digital Agency" },
+    "areaServed": ["US", "GB"],
+    "description": "High-velocity Astro/Next.js storefronts, .NET Core & Angular web apps, server-side conversion tracking, and 99+ Core Web Vitals rebuilds."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Expovolve improve website conversion rates before scaling paid ads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We eliminate render-blocking scripts, rebuild landing pages on static-first edge architecture for sub-second load times, and instrument server-side event tracking so ad algorithms optimize on verified revenue rather than lost browser cookies."
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="Custom Web & Software Engineering | Expovolve Digital Agency"
+  description="Scalable web applications, SaaS platforms, and sub-second marketing sites built with .NET, C#, Angular, TypeScript, and Astro for US and UK brands."
+  schema={serviceSchema}
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-cobaltAccent uppercase tracking-wider mb-4">
+        PILLAR 01 · LED BY MUHAMMAD ALI (HEAD OF ENGINEERING)
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">
+        High-Velocity Web Platforms & Custom Software Built to Convert.
+      </h1>
+      <p class="text-lg text-slateMuted leading-relaxed max-w-3xl mb-8">
+        We architect and ship scalable web applications, SaaS platforms, and sub-second marketing sites using .NET, C#, Angular, TypeScript, and Astro—engineered from day one for SEO, AEO, and paid traffic conversion.
+      </p>
+      <button type="button" data-open-booking class="px-6 py-3.5 bg-cobaltAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-blue-700 transition-colors cursor-pointer">
+        Request Architecture Review ↗
+      </button>
+    </div>
+  </section>
+
+  <section class="border-b border-black/10 py-16 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-cobaltAccent mb-2">01 / EDGE STOREFRONTS</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Sub-Second Marketing & E-Com Builds</h2>
+        <p class="text-sm text-slateMuted">Zero-bloat Astro and headless storefronts hitting 99+ Lighthouse scores to reduce Meta and Google Ads CPA.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-cobaltAccent mb-2">02 / FULL-STACK SAAS</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Enterprise .NET & Angular Applications</h2>
+        <p class="text-sm text-slateMuted">Clean-architecture ASP.NET Core APIs, real-time dashboards, and TypeScript/Angular frontends built for scale.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface spotlight-card">
+        <div class="font-mono text-xs text-cobaltAccent mb-2">03 / REVENUE TELEMETRY</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Server-Side CAPI & CRM Pipelines</h2>
+        <p class="text-sm text-slateMuted">Meta Conversions API, Google Enhanced Conversions, and webhook automation feeding verified revenue back to ad platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase mb-3">ANSWER-FIRST TECHNICAL FAQ</div>
+      <div class="border border-black/10 p-6 bg-surface">
+        <h3 class="font-display text-lg font-bold text-ink mb-2">
+          How does Expovolve improve website conversion rates before scaling paid ads?
+        </h3>
+        <p class="text-sm text-slateMuted leading-relaxed">
+          We eliminate render-blocking scripts, rebuild landing pages on static-first edge architecture for sub-second load times, and instrument server-side event tracking so ad algorithms optimize on verified revenue rather than lost browser cookies.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

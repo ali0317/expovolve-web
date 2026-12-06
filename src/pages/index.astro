@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThreeHeroMonolith from '../components/ThreeHeroMonolith.astro';
+import InteractiveStack from '../components/InteractiveStack.astro';
+import RoasSimulator from '../components/RoasSimulator.astro';
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Expovolve Digital Agency",
+  "url": "https://expovolve.com"
+};
+
+const tickerItems = [
+  '99.8 CORE WEB VITALS',
+  '4.2x BLENDED ROAS',
+  'AEO / GEO CITATION INDEXED',
+  'SERVER-SIDE META CAPI',
+  'ASP.NET CORE + ASTRO + ANGULAR',
+  'US EST & UK GMT DAILY SPRINT OVERLAP'
+];
+---
+<BaseLayout
+  title="Expovolve Digital Agency | Full-Stack Engineering, Paid Media & AEO for US & UK Brands"
+  description="Expovolve unites senior full-stack software engineering with omnichannel paid acquisition and Answer Engine Optimization (AEO/GEO) under one principal-led team."
+  schema={homeSchema}
+>
+  <!-- Hero Section -->
+  <section class="relative border-b border-black/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 relative z-10">
+      <div class="lg:col-span-6 p-6 md:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/10 bg-surface">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-[11px] text-cobaltAccent tracking-wider uppercase mb-6 px-2.5 py-1 border border-cobaltAccent/25 bg-cobaltAccent/[0.04]">
+            <span class="w-1.5 h-1.5 bg-cobaltAccent"></span>
+            <span>US & UK ENGINEERING + GROWTH DESK</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06] mb-6">
+            Full-Stack Code, <span class="font-serif italic font-normal text-cobaltAccent">Paid Scale</span> & <span class="text-coralAccent">AI Search</span>—Under One Roof.
+          </h1>
+          <p class="text-slateMuted text-base sm:text-lg leading-relaxed mb-8">
+            Most agencies split software engineering from customer acquisition—leaving you with slow sites that burn ad spend or software nobody finds. Expovolve pairs principal-led .NET & Astro builds with omnichannel paid media and Answer Engine Optimization.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              data-open-booking
+              class="px-6 py-3.5 bg-cobaltAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-blue-700 transition-colors cursor-pointer"
+            >
+              Book a 20-Min Strategy Call ↗
+            </button>
+            <a
+              href="/services/seo-aeo-geo"
+              class="px-6 py-3.5 border border-black/20 text-ink font-mono text-xs uppercase tracking-wider hover:border-coralAccent hover:text-coralAccent transition-colors"
+            >
+              Explore Capabilities
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-12 mt-12 border-t border-black/10 font-mono text-xs">
+          <button type="button" data-monolith-tab="0" data-monolith-label="01_ENGINEERING" class="text-left group cursor-pointer focus:outline-none">
+            <div class="text-cobaltAccent font-semibold transition-colors">01 / ENGINEERING</div>
+            <div class="text-slateMuted mt-1">99+ Core Web Vitals</div>
+          </button>
+          <button type="button" data-monolith-tab="1" data-monolith-label="02_ACQUISITION" class="text-left group cursor-pointer focus:outline-none">
+            <div class="text-ink font-semibold group-hover:text-emeraldAccent transition-colors">02 / ACQUISITION</div>
+            <div class="text-slateMuted mt-1">6 Paid Channels</div>
+          </button>
+          <button type="button" data-monolith-tab="2" data-monolith-label="03_AI_VISIBILITY" class="text-left group cursor-pointer focus:outline-none">
+            <div class="text-ink font-semibold group-hover:text-coralAccent transition-colors">03 / AI VISIBILITY</div>
+            <div class="text-slateMuted mt-1">AEO & GEO Indexed</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex items-center justify-center bg-obsidian">
+        <ThreeHeroMonolith />
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Telemetry Marquee -->
+  <div class="border-b border-black/10 bg-surface overflow-hidden py-3" aria-hidden="true">
+    <div class="animate-marquee font-mono text-xs tracking-widest text-slateMuted">
+      {[...tickerItems, ...tickerItems].map((item, idx) => (
+        <span class="mx-8 flex items-center gap-3 whitespace-nowrap">
+          <span
+            class:list={[
+              'w-1.5 h-1.5 inline-block',
+              idx % 3 === 0 ? 'bg-cobaltAccent' : idx % 3 === 1 ? 'bg-emeraldAccent' : 'bg-coralAccent'
+            ]}
+          ></span>
+          <span>{item}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Proof Metrics Strip -->
+  <section class="border-b border-black/10 bg-surface">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/10">
+      <div class="p-8 spotlight-card" data-reveal>
+        <div class="font-mono text-3xl font-bold text-ink mb-2">99+ <span class="text-xs text-cobaltAccent font-semibold">LIGHTHOUSE</span></div>
+        <p class="text-sm text-slateMuted">Static-first web architecture built to convert paid traffic without latency or render-blocking bloat.</p>
+      </div>
+      <div class="p-8 spotlight-card" data-reveal data-reveal-delay="1">
+        <div class="font-mono text-3xl font-bold text-ink mb-2">6 <span class="text-xs text-emeraldAccent font-semibold">PAID CHANNELS</span></div>
+        <p class="text-sm text-slateMuted">Meta, Google, LinkedIn, TikTok, Snapchat, and SEM scaled on verified server-side attribution.</p>
+      </div>
+      <div class="p-8 spotlight-card" data-reveal data-reveal-delay="2">
+        <div class="font-mono text-3xl font-bold text-ink mb-2">AEO <span class="text-xs text-coralAccent font-semibold">& GEO READY</span></div>
+        <p class="text-sm text-slateMuted">Structured JSON-LD entity schema and LLM-ready endpoints engineered for ChatGPT, Perplexity & Google AI Overviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3-Layer Architecture Stack -->
+  <section class="border-b border-black/10 py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12" data-reveal>
+        <div class="font-mono text-xs text-cobaltAccent uppercase tracking-wider mb-3">SYSTEM ARCHITECTURE</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
+          One Integrated Growth Stack. Zero Handoff Gaps.
+        </h2>
+        <p class="text-slateMuted leading-relaxed">
+          Select any architectural layer below to inspect the exact engineering, paid media, and search infrastructure our founding principals deploy.
+        </p>
+      </div>
+      <InteractiveStack />
+    </div>
+  </section>
+
+  <!-- Unit Economics & ROAS Simulator -->
+  <section class="border-b border-black/10 py-20 px-6 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <RoasSimulator />
+    </div>
+  </section>
+
+  <!-- Unified vs Fragmented Section -->
+  <section class="border-b border-black/10 py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12" data-reveal>
+        <div class="font-mono text-xs text-coralAccent uppercase tracking-wider mb-3">ARCHITECTURAL THESIS</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
+          Your Dev Shop Doesn't Understand CAC. Your Ad Agency Can't Fix Your Code.
+        </h2>
+        <p class="text-slateMuted leading-relaxed">
+          Hiring one vendor to build your web app or storefront and another to run Meta and Google Ads creates an expensive blind spot. Expovolve eliminates the handoff gap with direct principal execution.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-black/10" data-reveal>
+        <div class="p-8 border-b md:border-b-0 md:border-r border-black/10 bg-obsidian spotlight-card">
+          <div class="font-mono text-xs text-slateMuted uppercase mb-4">FRAGMENTED VENDORS</div>
+          <ul class="space-y-3 text-sm text-slateMuted">
+            <li>• Hand off accounts to junior managers after the pitch call</li>
+            <li>• Blame slow landing pages for high CPA without fixing code</li>
+            <li>• Broken browser pixel attribution after iOS & privacy updates</li>
+            <li>• Zero structured schema or visibility in AI answer engines</li>
+          </ul>
+        </div>
+        <div class="p-8 bg-surface spotlight-card border-t-2 md:border-t-0 md:border-l-2 border-emeraldAccent/50">
+          <div class="font-mono text-xs text-emeraldAccent uppercase mb-4">EXPOVOLVE UNIFIED SYSTEM</div>
+          <ul class="space-y-3 text-sm text-ink">
+            <li>• Direct execution by founding principals across code, ads & search</li>
+            <li>• Sub-second edge landing pages built in-house to lower CPC/CPA</li>
+            <li>• Server-side Meta CAPI & Google Enhanced Conversions instrumented</li>
+            <li>• Entity-rich JSON-LD & /llms.txt architecture for AI citations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="py-20 px-6 bg-surface" data-reveal>
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">
+        Ready to Fix Your Funnel from Code to Acquisition?
+      </h2>
+      <p class="text-slateMuted mb-8 max-w-2xl mx-auto">
+        Speak directly with our founding team—no sales scripts or junior handoffs. We’ll review your current site speed, ad account efficiency, and AI search visibility before the call ends.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button
+          type="button"
+          data-open-booking
+          class="px-8 py-4 bg-emeraldAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-emerald-700 transition-colors cursor-pointer"
+        >
+          Schedule Your Discovery Call (EST / GMT) ↗
+        </button>
+        <a
+          href="/contact"
+          class="px-8 py-4 border border-black/20 text-ink font-mono text-xs uppercase tracking-wider hover:border-emeraldAccent hover:text-emeraldAccent transition-colors"
+        >
+          Send a Project Brief
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-monolith-tab]');
+  const activeTabColors = ['text-cobaltAccent', 'text-emeraldAccent', 'text-coralAccent'];
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const index = Number(tab.dataset.monolithTab ?? 0);
+      const label = tab.dataset.monolithLabel ?? '01_ENGINEERING';
+      tabs.forEach((t) => {
+        const title = t.firstElementChild;
+        title?.classList.remove(...activeTabColors);
+        title?.classList.add('text-ink');
+      });
+      const activeTitle = tab.firstElementChild;
+      activeTitle?.classList.remove('text-ink');
+      activeTitle?.classList.add(activeTabColors[index] ?? 'text-cobaltAccent');
+      window.dispatchEvent(new CustomEvent('monolith:mode', { detail: { index, label } }));
+    });
+  });
+</script>

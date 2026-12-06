@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Expovolve Digital Agency",
+  "url": "https://expovolve.com/contact",
+  "description": "Initiate a 20-minute principal-led strategy, engineering, and AEO audit with Expovolve Digital Agency."
+};
+---
+<BaseLayout
+  title="Contact & Strategy Audit | Expovolve Digital Agency"
+  description="Connect directly with Expovolve's founding principals (Muhammad Ali, Ubaid, and AbdulRahman) for full-stack web engineering, paid acquisition, and AEO/GEO audits."
+  schema={contactSchema}
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-4">
+        <span class="w-1.5 h-1.5 bg-emeraldAccent"></span>
+        <span>DIRECT PRINCIPAL INTAKE</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">
+        Initiate a Principal-Led Architecture & Growth Audit.
+      </h1>
+      <p class="text-lg text-slateMuted leading-relaxed max-w-3xl">
+        No junior account managers or generic discovery scripts. Share your website, current bottleneck, and preferred US/UK sprint window—our founding trio will review your stack, ad account efficiency, and AI search citations before we meet.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 border border-black/10">
+      <!-- Left: Direct Contact Form -->
+      <div class="lg:col-span-7 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-black/10 bg-surface" data-reveal>
+        <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-2">
+          PROJECT & AUDIT BRIEF
+        </div>
+        <h2 class="font-display text-2xl font-bold text-ink mb-6">Send a Direct Brief</h2>
+
+        <form id="contact-page-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New Expovolve Contact Page Inquiry" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block font-mono text-xs text-slateMuted mb-1.5">YOUR NAME</label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                required
+                placeholder="Alex Mercer"
+                class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="block font-mono text-xs text-slateMuted mb-1.5">WORK EMAIL</label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                required
+                placeholder="alex@company.com"
+                class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-website" class="block font-mono text-xs text-slateMuted mb-1.5">WEBSITE URL</label>
+              <input
+                id="contact-website"
+                type="url"
+                name="website"
+                required
+                placeholder="https://company.com"
+                class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors"
+              />
+            </div>
+            <div>
+              <label for="contact-timezone" class="block font-mono text-xs text-slateMuted mb-1.5">PREFERRED SPRINT WINDOW</label>
+              <select
+                id="contact-timezone"
+                name="timezone"
+                class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors"
+              >
+                <option value="US_EST">US Eastern (08:00 – 13:00 EST)</option>
+                <option value="UK_GMT">UK London (09:00 – 17:00 GMT)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-bottleneck" class="block font-mono text-xs text-slateMuted mb-1.5">PRIMARY BOTTLENECK</label>
+            <select
+              id="contact-bottleneck"
+              name="bottleneck"
+              class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors"
+            >
+              <option value="full_stack_funnel">Full Funnel: Slow Site + Paid Ads + AEO</option>
+              <option value="web_engineering">Custom Web / Software Build (99+ CWV)</option>
+              <option value="paid_acquisition">Omnichannel Paid Ads Scaling (Meta / Google / LinkedIn)</option>
+              <option value="seo_aeo">SEO & AI Search Visibility (ChatGPT / Perplexity)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block font-mono text-xs text-slateMuted mb-1.5">PROJECT CONTEXT & GOALS</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Outline your current tech stack, monthly ad spend or traffic baseline, and target 90-day outcomes..."
+              class="w-full bg-obsidian border border-black/15 px-3.5 py-2.5 text-sm text-ink focus:border-emeraldAccent focus:outline-none transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 bg-emeraldAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:bg-emerald-700 transition-colors cursor-pointer"
+          >
+            Submit Brief & Request Audit →
+          </button>
+          <p id="contact-page-status" class="font-mono text-xs text-emeraldAccent hidden"></p>
+        </form>
+      </div>
+
+      <!-- Right: Principal Channels & Live Sprint Clocks -->
+      <div class="lg:col-span-5 p-8 md:p-10 bg-obsidian flex flex-col justify-between space-y-8" data-reveal>
+        <div class="space-y-6">
+          <div>
+            <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-2">
+              PRINCIPAL ROUTING
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-3">Who Reviews Your Brief</h3>
+            <ul class="space-y-4 text-sm text-slateMuted">
+              <li class="border-l-2 border-emeraldAccent/60 pl-4">
+                <div class="text-ink font-medium">Muhammad Ali</div>
+                <div class="font-mono text-[11px] text-emeraldAccent">ENGINEERING & ARCHITECTURE</div>
+                <p class="text-xs mt-1">.NET, Angular, Astro, CWV & server-side CAPI telemetry.</p>
+              </li>
+              <li class="border-l-2 border-black/20 pl-4">
+                <div class="text-ink font-medium">Ubaid</div>
+                <div class="font-mono text-[11px] text-slateMuted">GROWTH, PAID MEDIA & AEO/GEO</div>
+                <p class="text-xs mt-1">Meta, Google, LinkedIn, TikTok, Technical SEO & AI citations.</p>
+              </li>
+              <li class="border-l-2 border-black/20 pl-4">
+                <div class="text-ink font-medium">AbdulRahman</div>
+                <div class="font-mono text-[11px] text-slateMuted">CLIENT STRATEGY & SALES</div>
+                <p class="text-xs mt-1">US/UK discovery, funnel alignment & ongoing sprint cadence.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-black/10">
+            <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-3">
+              LIVE SPRINT OVERLAP CLOCKS
+            </div>
+            <div class="space-y-2.5 font-mono text-xs">
+              <div class="flex items-center justify-between border border-black/10 px-3.5 py-2.5 bg-surface">
+                <span class="text-slateMuted">NEW YORK (EST/EDT)</span>
+                <span class="text-ink tabular-nums" data-clock="America/New_York">--:--:--</span>
+              </div>
+              <div class="flex items-center justify-between border border-black/10 px-3.5 py-2.5 bg-surface">
+                <span class="text-slateMuted">LONDON (GMT/BST)</span>
+                <span class="text-ink tabular-nums" data-clock="Europe/London">--:--:--</span>
+              </div>
+              <div class="flex items-center justify-between border border-black/10 px-3.5 py-2.5 bg-surface">
+                <span class="text-emeraldAccent">LAHORE SPRINT HQ (PKT)</span>
+                <span class="text-emeraldAccent tabular-nums" data-clock="Asia/Karachi">--:--:--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-black/10 space-y-2">
+          <div class="font-mono text-xs text-slateMuted">DIRECT EMAIL</div>
+          <a href="mailto:hello@expovolve.com" class="font-mono text-sm text-emeraldAccent hover:underline block">
+            hello@expovolve.com
+          </a>
+          <p class="text-xs text-slateMuted">Typical principal response time: under 4 business hours during UK/US overlap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Live synchronized world clocks
+  const updateClocks = () => {
+    document.querySelectorAll<HTMLElement>('[data-clock]').forEach((el) => {
+      const tz = el.dataset.clock;
+      if (!tz) return;
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(new Date());
+    });
+  };
+  updateClocks();
+  setInterval(updateClocks, 1000);
+
+  // Contact form submission
+  const contactForm = document.getElementById('contact-page-form') as HTMLFormElement | null;
+  const contactStatus = document.getElementById('contact-page-status');
+
+  contactForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!contactStatus) return;
+    contactStatus.classList.remove('hidden');
+    contactStatus.textContent = 'TRANSMITTING BRIEF TO PRINCIPALS...';
+
+    const formData = new FormData(contactForm);
+    const key = formData.get('access_key');
+    if (key === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      contactStatus.textContent = 'DEMO MODE: Form validated! Replace YOUR_WEB3FORMS_ACCESS_KEY in contact.astro for live delivery.';
+      return;
+    }
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        contactStatus.textContent = 'BRIEF RECEIVED. Our founding trio will respond within 4 business hours.';
+        contactForm.reset();
+      } else {
+        contactStatus.textContent = 'Submission error. Please email hello@expovolve.com directly.';
+      }
+    } catch {
+      contactStatus.textContent = 'Network error. Please email hello@expovolve.com directly.';
+    }
+  });
+</script>

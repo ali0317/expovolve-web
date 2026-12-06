@@ -1,0 +1,249 @@
+---
+---
+<div class="relative w-full h-[460px] lg:h-[580px] bg-obsidian overflow-hidden kinetic-grid" id="hero-monolith-wrapper">
+  <!-- Top Telemetry HUD -->
+  <div class="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-[11px] text-slateMuted bg-surface border border-black/10 px-2.5 py-1">
+    <span class="w-1.5 h-1.5 bg-cobaltAccent"></span>
+    <span>CORE_TOPOLOGY // TRI-AXIS</span>
+  </div>
+  <div class="absolute top-4 right-4 z-10 font-mono text-[11px] text-emeraldAccent bg-surface border border-emeraldAccent/30 px-2.5 py-1">
+    99.8 CWV · 4.2x ROAS · AEO
+  </div>
+
+  <!-- Bottom Telemetry HUD -->
+  <div class="absolute bottom-4 left-4 z-10 font-mono text-[11px] text-cobaltAccent font-semibold bg-surface border border-cobaltAccent/30 px-2.5 py-1 transition-colors" id="monolith-mode-label">
+    ENGINE: 01_ENGINEERING
+  </div>
+  <div class="absolute bottom-4 right-4 z-10 font-mono text-[11px] text-slateMuted bg-surface border border-black/10 px-2.5 py-1">
+    DRAG / HOVER TO INSPECT
+  </div>
+
+  <canvas id="hero-monolith-canvas" aria-hidden="true" class="relative z-[1] w-full h-full block"></canvas>
+</div>
+
+<script>
+  import * as THREE from 'three';
+
+  const container = document.getElementById('hero-monolith-wrapper');
+  const canvas = document.getElementById('hero-monolith-canvas') as HTMLCanvasElement | null;
+  const modeLabel = document.getElementById('monolith-mode-label');
+
+  if (container && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      const width = container.clientWidth || 600;
+      const height = container.clientHeight || 520;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(width, height);
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(0, 0, 7.6);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xd1fae5, 0.65));
+      const keyLight = new THREE.DirectionalLight(0x10b981, 3.2);
+      keyLight.position.set(5, 6, 7);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x94a3b8, 1.8);
+      rimLight.position.set(-6, -4, 4);
+      scene.add(rimLight);
+
+      const pointLight = new THREE.PointLight(0x10b981, 4, 14);
+      pointLight.position.set(0, 0, 3);
+      scene.add(pointLight);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // 1. Inner faceted dark-graphite core for crisp contrast on alabaster
+      const coreGeo = new THREE.IcosahedronGeometry(1.18, 0);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        metalness: 0.78,
+        roughness: 0.25,
+        flatShading: true
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      root.add(coreMesh);
+
+      // Crisp cobalt/emerald wireframe cage around core
+      const coreEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.22, 0)),
+        new THREE.LineBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.95 })
+      );
+      root.add(coreEdges);
+
+      // Inner glowing emerald nucleus
+      const nucleusMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.52, 0),
+        new THREE.MeshBasicMaterial({ color: 0x059669, wireframe: true, transparent: true, opacity: 0.85 })
+      );
+      root.add(nucleusMesh);
+
+      // 2. Three precision orbital gyroscope rings (Cobalt=Engineering, Emerald=Paid Media, Coral=AEO)
+      const ringColors = [0x2563eb, 0x059669, 0xea580c];
+      const ringConfigs = [
+        { radius: 1.85, tube: 0.026, tiltX: 0.55, tiltY: 0.2, color: ringColors[0], opacity: 0.95 },
+        { radius: 2.35, tube: 0.022, tiltX: -0.65, tiltY: 0.8, color: ringColors[1], opacity: 0.78 },
+        { radius: 2.85, tube: 0.018, tiltX: 0.25, tiltY: -0.75, color: ringColors[2], opacity: 0.78 }
+      ];
+
+      const ringGroups: THREE.Group[] = [];
+      const ringMaterials: THREE.MeshBasicMaterial[] = [];
+
+      ringConfigs.forEach((cfg, idx) => {
+        const rg = new THREE.Group();
+        rg.rotation.set(cfg.tiltX, cfg.tiltY, 0);
+
+        const rMat = new THREE.MeshBasicMaterial({
+          color: cfg.color,
+          transparent: true,
+          opacity: cfg.opacity
+        });
+        ringMaterials.push(rMat);
+
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 100), rMat);
+        rg.add(ring);
+
+        // Orbiting telemetry node on each ring
+        const node = new THREE.Mesh(
+          new THREE.SphereGeometry(0.095, 16, 16),
+          new THREE.MeshBasicMaterial({ color: cfg.color })
+        );
+        node.position.set(cfg.radius, 0, 0);
+        rg.add(node);
+
+        // Secondary opposite node
+        const node2 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.12, 0.12, 0.12),
+          new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.85 })
+        );
+        node2.position.set(-cfg.radius, 0, 0);
+        rg.add(node2);
+
+        root.add(rg);
+        ringGroups.push(rg);
+      });
+
+      // 3. Subtle ambient tri-color data-point field
+      const particleCount = 75;
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      const palette = [new THREE.Color(0x2563eb), new THREE.Color(0x059669), new THREE.Color(0xea580c)];
+      for (let i = 0; i < particleCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 3.2 + Math.random() * 1.4;
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = r * Math.cos(phi);
+        const c = palette[i % 3];
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const particles = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ size: 0.06, vertexColors: true, transparent: true, opacity: 0.7 })
+      );
+      root.add(particles);
+
+      // Interaction state
+      let mouseX = 0;
+      let mouseY = 0;
+      let activeMode = 0;
+      let targetCameraZ = 7.6;
+
+      container.addEventListener('pointermove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.1;
+        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.9;
+      });
+
+      container.addEventListener('pointerleave', () => {
+        mouseX = 0;
+        mouseY = 0;
+      });
+
+      window.addEventListener('monolith:mode', (e: Event) => {
+        const detail = (e as CustomEvent<{ index: number; label: string }>).detail;
+        if (!detail) return;
+        activeMode = detail.index;
+        targetCameraZ = detail.index === 0 ? 7.6 : detail.index === 1 ? 6.8 : 8.1;
+        if (modeLabel) {
+          modeLabel.textContent = `ENGINE: ${detail.label}`;
+          modeLabel.classList.remove('text-cobaltAccent', 'border-cobaltAccent/30', 'text-emeraldAccent', 'border-emeraldAccent/30', 'text-coralAccent', 'border-coralAccent/30');
+          if (activeMode === 0) modeLabel.classList.add('text-cobaltAccent', 'border-cobaltAccent/30');
+          if (activeMode === 1) modeLabel.classList.add('text-emeraldAccent', 'border-emeraldAccent/30');
+          if (activeMode === 2) modeLabel.classList.add('text-coralAccent', 'border-coralAccent/30');
+        }
+        ringMaterials.forEach((mat, i) => {
+          mat.opacity = i === activeMode ? 1.0 : 0.35;
+          mat.color.setHex(ringColors[i]);
+        });
+        (coreEdges.material as THREE.LineBasicMaterial).color.setHex(ringColors[activeMode]);
+      });
+
+      let isVisible = true;
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+      });
+      observer.observe(container);
+
+      const updateSize = () => {
+        if (!container) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+
+      const resizeObserver = new ResizeObserver(updateSize);
+      resizeObserver.observe(container);
+      window.addEventListener('resize', updateSize);
+
+      const clock = new THREE.Clock();
+      const animate = () => {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+
+        const t = clock.getElapsedTime();
+
+        coreMesh.rotation.y = t * 0.28;
+        coreMesh.rotation.x = Math.sin(t * 0.35) * 0.22;
+        coreEdges.rotation.copy(coreMesh.rotation);
+        nucleusMesh.rotation.y = -t * 0.65;
+        nucleusMesh.rotation.z = t * 0.4;
+
+        ringGroups[0].rotation.z = t * (activeMode === 0 ? 0.55 : 0.28);
+        ringGroups[1].rotation.z = -t * (activeMode === 1 ? 0.5 : 0.22);
+        ringGroups[2].rotation.z = t * (activeMode === 2 ? 0.48 : 0.18);
+
+        particles.rotation.y = -t * 0.06;
+
+        root.rotation.y += (mouseX + activeMode * 0.45 - root.rotation.y) * 0.06;
+        root.rotation.x += (mouseY - root.rotation.x) * 0.06;
+        camera.position.z += (targetCameraZ - camera.position.z) * 0.06;
+
+        renderer.render(scene, camera);
+      };
+      animate();
+    } catch {
+      // Graceful fallback
+    }
+  }
+</script>

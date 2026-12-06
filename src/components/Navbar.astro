@@ -1,0 +1,89 @@
+---
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/services/web-software-engineering', label: 'Engineering' },
+  { href: '/services/performance-marketing', label: 'Paid Media' },
+  { href: '/services/seo-aeo-geo', label: 'SEO & AEO' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' }
+];
+---
+<header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-black/10">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 font-display font-bold tracking-tight text-lg text-ink">
+      <span class="w-2.5 h-2.5 bg-emeraldAccent inline-block"></span>
+      <span>EXPOVOLVE</span>
+    </a>
+
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'transition-colors duration-150',
+            currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+              ? 'text-emeraldAccent font-medium'
+              : 'text-slateMuted hover:text-ink'
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <span class="hidden lg:inline-block font-mono text-xs text-slateMuted">US / UK SPRINT</span>
+      <button
+        type="button"
+        data-open-booking
+        class="px-4 py-2 text-xs font-mono uppercase tracking-wider bg-emeraldAccent text-obsidian font-semibold hover:bg-emerald-700 transition-colors cursor-pointer"
+      >
+        Book Strategy Call
+      </button>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden p-2 border border-black/15 text-ink hover:border-emeraldAccent transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav"
+    aria-label="Mobile Navigation"
+    class="hidden md:hidden border-t border-black/10 bg-surface px-6 py-4 space-y-3"
+  >
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class:list={[
+          'block py-1.5 font-mono text-xs uppercase tracking-wider transition-colors',
+          currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+            ? 'text-emeraldAccent font-semibold'
+            : 'text-slateMuted hover:text-ink'
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const isHidden = mobileNav?.classList.contains('hidden');
+    mobileNav?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  });
+</script>

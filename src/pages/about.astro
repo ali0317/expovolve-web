@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="About & Founding Leadership | Expovolve Digital Agency"
+  description="Meet the founding leadership trio behind Expovolve Digital Agency: Muhammad Ali (Engineering), Ubaid (Growth & Search), and AbdulRahman (Client Strategy & Sales)."
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-4">PRINCIPAL-LED EXECUTION</div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">
+        Principal-Led Engineering & Growth—Built Without Agency Bloat.
+      </h1>
+      <p class="text-lg text-slateMuted leading-relaxed max-w-3xl">
+        Expovolve was founded on a simple observation: US and UK businesses waste millions paying separate agencies for software engineering, paid ads, and search visibility—only to watch their growth stall in the gaps between vendors. We built Expovolve as a tight, senior-led unit where every client works directly with the principals building their systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-black/10 py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase mb-8">FOUNDING LEADERSHIP TRIO</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-black/10 divide-y md:divide-y-0 md:divide-x divide-black/10">
+        <article class="p-8 hover:bg-surface transition-colors spotlight-card" data-reveal>
+          <div class="font-mono text-xs text-cobaltAccent font-semibold mb-2">CO-FOUNDER & HEAD OF ENGINEERING</div>
+          <h2 class="font-display text-2xl font-bold text-ink mb-3">Muhammad Ali</h2>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Senior Full-Stack Engineer specializing in .NET, C#, Angular, TypeScript, Astro, cloud architecture, server-side conversion tracking, and 99+ Core Web Vitals performance.
+          </p>
+        </article>
+
+        <article class="p-8 hover:bg-surface transition-colors spotlight-card" data-reveal data-reveal-delay="1">
+          <div class="font-mono text-xs text-emeraldAccent font-semibold mb-2">CO-FOUNDER & HEAD OF GROWTH & SEARCH</div>
+          <h2 class="font-display text-2xl font-bold text-ink mb-3">Ubaid</h2>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Performance marketing and search specialist leading multi-channel paid acquisition (Meta, Google, LinkedIn, TikTok, Snapchat), SEM, technical SEO, and AEO/GEO.
+          </p>
+        </article>
+
+        <article class="p-8 hover:bg-surface transition-colors spotlight-card" data-reveal data-reveal-delay="2">
+          <div class="font-mono text-xs text-coralAccent font-semibold mb-2">CO-FOUNDER & HEAD OF CLIENT STRATEGY & SALES</div>
+          <h2 class="font-display text-2xl font-bold text-ink mb-3">AbdulRahman</h2>
+          <p class="text-sm text-slateMuted leading-relaxed">
+            Growth strategist and client partner overseeing US/UK discovery, paid campaign strategy, account management (CSR), and end-to-end client success.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto border border-black/10 p-8 bg-surface">
+      <div class="font-mono text-xs text-emeraldAccent uppercase mb-2">TIME-ZONE ADVANTAGE</div>
+      <h2 class="font-display text-2xl font-bold text-ink mb-3">Seamless Daily Overlap with London & New York</h2>
+      <p class="text-sm text-slateMuted leading-relaxed max-w-3xl mb-6">
+        Our team operates on structured sprint windows overlapping UK business hours (GMT/BST) and US East Coast mornings (EST/EDT) for real-time Slack communication, live strategy calls, and rapid engineering deployments.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+        <div class="border border-black/10 bg-obsidian p-4 flex items-center justify-between">
+          <span class="text-slateMuted">NEW YORK (EST/EDT)</span>
+          <span class="text-ink tabular-nums" data-about-clock="America/New_York">--:--:--</span>
+        </div>
+        <div class="border border-black/10 bg-obsidian p-4 flex items-center justify-between">
+          <span class="text-slateMuted">LONDON (GMT/BST)</span>
+          <span class="text-ink tabular-nums" data-about-clock="Europe/London">--:--:--</span>
+        </div>
+        <div class="border border-black/10 bg-obsidian p-4 flex items-center justify-between">
+          <span class="text-emeraldAccent">LAHORE HQ (PKT)</span>
+          <span class="text-emeraldAccent tabular-nums" data-about-clock="Asia/Karachi">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const updateAboutClocks = () => {
+    document.querySelectorAll<HTMLElement>('[data-about-clock]').forEach((el) => {
+      const tz = el.dataset.aboutClock;
+      if (!tz) return;
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(new Date());
+    });
+  };
+  updateAboutClocks();
+  setInterval(updateAboutClocks, 1000);
+</script>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const paidSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Omnichannel Paid Acquisition",
+  "provider": { "@type": "Organization", "name": "Expovolve Digital Agency" },
+  "areaServed": ["US", "GB"],
+  "description": "Full-funnel paid acquisition across Meta Ads, Google Ads, LinkedIn Ads, TikTok Ads, Snapchat Ads, and SEM."
+};
+---
+<BaseLayout
+  title="Omnichannel Paid Acquisition (Meta, Google, LinkedIn, TikTok) | Expovolve"
+  description="Data-backed paid acquisition across Meta, Google, LinkedIn, TikTok, Snapchat, and SEM backed by conversion-engineered landing pages."
+  schema={paidSchema}
+>
+  <section class="border-b border-black/10 py-20 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto">
+      <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider mb-4">
+        PILLAR 02 · LED BY UBAID & ABDULRAHMAN
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-6">
+        Full-Funnel Paid Acquisition Engineered for Measurable ROAS & Pipeline.
+      </h1>
+      <p class="text-lg text-slateMuted leading-relaxed max-w-3xl mb-8">
+        We plan, launch, and scale data-backed ad campaigns across Meta, Google, LinkedIn, TikTok, Snapchat, and SEM—backed by conversion-engineered landing pages and transparent unit economics.
+      </p>
+      <button type="button" data-open-booking class="px-6 py-3.5 bg-emeraldAccent text-obsidian font-mono text-xs font-bold uppercase tracking-wider cursor-pointer">
+        Request Ad Account Audit ↗
+      </button>
+    </div>
+  </section>
+
+  <section class="py-16 px-6" data-reveal>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="border border-black/10 p-6 bg-surface">
+        <div class="font-mono text-xs text-emeraldAccent mb-2">PAID SOCIAL</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Meta, TikTok & Snapchat Ads</h2>
+        <p class="text-sm text-slateMuted">High-velocity creative hook testing, editorial ad frameworks, and audience scaling built for DTC e-commerce and consumer apps.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface">
+        <div class="font-mono text-xs text-emeraldAccent mb-2">HIGH-INTENT B2B & SEARCH</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Google Ads, SEM & LinkedIn Ads</h2>
+        <p class="text-sm text-slateMuted">Exact-match commercial search capture, competitor conquesting, and decision-maker targeting for B2B SaaS and services.</p>
+      </div>
+      <div class="border border-black/10 p-6 bg-surface">
+        <div class="font-mono text-xs text-emeraldAccent mb-2">IN-HOUSE CRO</div>
+        <h2 class="font-display text-lg font-bold text-ink mb-2">Rapid Landing Page Split-Testing</h2>
+        <p class="text-sm text-slateMuted">Continuous variant deployment executed directly by our engineering team—zero waiting weeks for external developers.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
